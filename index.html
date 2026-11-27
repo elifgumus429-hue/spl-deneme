@@ -59,6 +59,11 @@ p { margin: 0 0 12px; }
 ul.madde { padding-left: 20px; margin: 0 0 12px; }
 ul.madde li { margin-bottom: 6px; }
 .gizli { display: none !important; }
+.secim { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.secim .dugme { flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; padding: 14px 16px; }
+.secim .dugme b { font-size: 17px; }
+.secim .dugme span { font-weight: 400; font-size: 14px; opacity: .85; }
+.tamamla { margin-top: 16px; padding: 14px; border: 1px solid var(--vurgu); border-radius: 12px; }
 
 /* sınav */
 .cubuk { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; }
@@ -147,10 +152,10 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   <!-- 1. GİRİŞ -->
   <section id="giris">
     <h1>SPL Düzey 1 deneme sınavı</h1>
-    <p class="soluk">Düzey 1'in dört dersinden 50 özgün soru. Bitirince her dersten tahmini puanını, geçip geçemeyeceğini ve hangi konularda zayıf olduğunu hemen görürsün.</p>
+    <p class="soluk">Düzey 1'in dört dersinden özgün sorular. Bitirince her dersten tahmini puanını, geçip geçemeyeceğini ve hangi konularda zayıf olduğunu hemen görürsün. Vaktin azsa hızlı denemeyle başla, sonra istersen 50'ye tamamla.</p>
     <div class="izgara4" style="margin:20px 0">
-      <div class="olcu"><b>50</b><span>soru</span></div>
-      <div class="olcu"><b>90 dk</b><span>süre</span></div>
+      <div class="olcu"><b>20 / 50</b><span>soru</span></div>
+      <div class="olcu"><b>36 / 90 dk</b><span>süre</span></div>
       <div class="olcu"><b>4</b><span>ders</span></div>
       <div class="olcu"><b>0</b><span>yanlış cezası</span></div>
     </div>
@@ -167,8 +172,12 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
       <h3>Dersler</h3>
       <ul class="madde" id="ders-listesi"></ul>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="dugme ana" id="basla">Sınava başla</button>
+    <div class="secim" id="secim">
+      <button class="dugme ana" id="basla-hizli"><b>Hızlı deneme</b><span>20 soru · 36 dk · her dersten 5</span></button>
+      <button class="dugme" id="basla"><b>Tam deneme</b><span>50 soru · 90 dk · gerçek sınav oranı</span></button>
+    </div>
+    <p class="soluk" style="font-size:14px;margin:10px 0 0">Hızlı denemeyi bitirince cevapların korunarak kalan 30 soruyla 50'ye tamamlayabilirsin.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <button class="dugme gizli" id="devam">Kaldığın yerden devam et</button>
     </div>
   </section>
@@ -177,7 +186,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   <section id="sinav" class="gizli">
     <div class="cubuk">
       <div class="satir">
-        <span><b id="sira-yazi">1</b> / 50 · <span id="cevap-sayisi">0</span> cevaplandı</span>
+        <span><b id="sira-yazi">1</b> / <span id="toplam-yazi">50</span> ·<span id="cevap-sayisi">0</span> cevaplandı</span>
         <span class="sure" id="sure" aria-live="off">90:00</span>
       </div>
       <div class="ilerleme"><div id="ilerleme"></div></div>
@@ -214,6 +223,10 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
         <span class="rozet" id="gecme-rozet"></span>
       </div>
       <p id="gecme-yazi" style="margin:0"></p>
+      <div id="tamamla-kutu" class="tamamla gizli">
+        <p style="margin:0 0 10px"><b>Bu sonuç ders başına 5 soruya dayanıyor, kaba bir tahmin.</b> Kalan 30 soruyu da çöz, 50 soruluk daha güvenilir sonucunu gör. Verdiğin cevaplar korunur, 54 dakika ek süren olur.</p>
+        <button class="dugme ana" id="tamamla">Kalan 30 soruyla 50'ye tamamla</button>
+      </div>
       <div class="izgara4" style="margin-top:16px">
         <div class="olcu"><b id="o-dogru">0</b><span>doğru</span></div>
         <div class="olcu"><b id="o-yanlis">0</b><span>yanlış</span></div>
@@ -304,7 +317,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
 <!-- Anonim kullanım ölçümü alanları (Netlify Forms düzeninde bu gizli form yayında tanınır; E-Tablolar düzeninde kullanılmaz). Kişisel veri içermez. -->
 <form name="spl-olay" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input name="olay"><input name="oturum"><input name="kanal"><input name="cevap_sayisi"><input name="puan"><input name="fiyat"><input name="surum"><input name="bot-field">
+  <input name="olay"><input name="oturum"><input name="kanal"><input name="cevap_sayisi"><input name="puan"><input name="fiyat"><input name="surum"><input name="mod"><input name="bot-field">
 </form>
 
 <script src="sorular.js"></script>
@@ -313,7 +326,17 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 (function () {
   'use strict';
   var SORULAR = window.SORULAR, DERSLER = window.DERSLER, AYAR = window.KAYIT_AYAR || {};
-  var TOPLAM = SORULAR.length, SURE_SN = 90 * 60, ANAHTAR = 'spl-d1-deneme-v1', HARFLER = 'ABCDE';
+  var TOPLAM = SORULAR.length, SORU_SN = 108, ANAHTAR = 'spl-d1-deneme-v1', HARFLER = 'ABCDE';   // 90 dk / 50 soru = 108 sn
+
+  // ---- Deneme türleri: "tam" = 50 sorunun hepsi; "hizli" = her dersten 5 soru (aynı sorulardan, dersin alt konularına yayılmış)
+  // "tamamlama": hızlı denemeyi bitiren kalan 30 soruyu çözer; cevapları korunur, listesi 50'ye çıkar.
+  var TUM = SORULAR.map(function (s, n) { return n; });
+  var HIZLI = (function () {
+    var by = {}, liste = [];
+    SORULAR.forEach(function (s, n) { (by[s.d] = by[s.d] || []).push(n); });
+    Object.keys(by).forEach(function (d) { var a = by[d]; for (var i = 0; i < 5; i++) liste.push(a[Math.round(i * (a.length - 1) / 4)]); });
+    return liste;
+  })();
   var $ = function (id) { return document.getElementById(id); };
 
   // ---- Şıkların yeri: herkes aynı sınavı görsün diye sabit tohumla karıştırılır; doğru cevaplar A–E'ye eşit dağılır
@@ -331,17 +354,26 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   var durum = null;
   function oku() { try { return JSON.parse(localStorage.getItem(ANAHTAR) || 'null'); } catch (e) { return null; } }
   function yaz() { try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) { /* gizli sekme vb. */ } }
-  function yeniDurum() { return { bas: Date.now(), cevap: {}, isaret: {}, sira: 0, bitti: false, bitis: null, kayit: false }; }
+  // cevap / isaret: sorunun 50'lik listedeki numarasıyla; sira: bu denemenin listesindeki yer
+  function yeniDurum(mod) {
+    var liste = mod === 'hizli' ? HIZLI.slice() : TUM.slice();
+    return { mod: mod, liste: liste, sure: liste.length * SORU_SN, bas: Date.now(), cevap: {}, isaret: {}, sira: 0, bitti: false, bitis: null, kayit: false };
+  }
+  // Eski sürümde (d1-v2) kaydedilmiş durumu tam deneme olarak tamamla
+  function duzelt(d) { if (d && !d.liste) { d.mod = 'tam'; d.liste = TUM.slice(); d.sure = TOPLAM * SORU_SN; } return d; }
+  function L() { return durum.liste.length; }
+  function no(p) { return durum.liste[p]; }   // listedeki yer → soru numarası
+  function cevapli() { return durum.liste.filter(function (n) { return durum.cevap[n] !== undefined; }).length; }
 
   function goster(id) { ['giris', 'sinav', 'sonuc'].forEach(function (x) { $(x).classList.toggle('gizli', x !== id); }); window.scrollTo(0, 0); }
-  function kalanSn() { return Math.max(0, SURE_SN - Math.floor((Date.now() - durum.bas) / 1000)); }
+  function kalanSn() { return Math.max(0, durum.sure - Math.floor((Date.now() - durum.bas) / 1000)); }
   function dkSn(sn) { var d = Math.floor(sn / 60), s = sn % 60; return (d < 10 ? '0' : '') + d + ':' + (s < 10 ? '0' : '') + s; }
   function kac(o) { return Object.keys(o).length; }
   function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   // ---- Anonim ölçüm: açıldı → başladı → bitirdi → fiyat → e-posta (huni). Kişisel veri gönderilmez.
   // Rastgele oturum kimliği yalnızca aynı tarayıcıdan gelen olayları birleştirmek içindir.
-  var SURUM = 'd1-v2';
+  var SURUM = 'd1-v3';
   var YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var OTURUM = (function () {
     try { var o = localStorage.getItem('spl-oturum'); if (!o) { o = Math.random().toString(36).slice(2, 10); localStorage.setItem('spl-oturum', o); } return o; }
@@ -365,6 +397,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   function olay(ad, ek) {
     var v = new URLSearchParams();
     v.append('form-name', 'spl-olay'); v.append('olay', ad); v.append('oturum', OTURUM); v.append('kanal', kanal()); v.append('surum', SURUM);
+    v.append('mod', durum && durum.mod ? durum.mod : '');
     Object.keys(ek || {}).forEach(function (k) { v.append(k, String(ek[k])); });
     window.__splOlaylar.push(ad);
     if ((AYAR.yontem || 'sheets') === 'supabase') return;   // Supabase düzeninde olay tablosu yok
@@ -377,10 +410,13 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   $('ders-listesi').innerHTML = Object.keys(DERSLER).map(function (k) {
     return '<li><b>' + k + '</b> ' + esc(DERSLER[k].ad) + ' <span class="soluk">· ' + (dersSay[k] || 0) + ' soru</span></li>';
   }).join('');
-  var eski = oku();
-  function kalanSnOf(d) { return SURE_SN - Math.floor((Date.now() - d.bas) / 1000); }
+  var eski = duzelt(oku());
+  var oncekiKayit = !!(eski && eski.kayit);   // baştan çözülse de "kaydoldu" bilgisi kaybolmasın
+  function kalanSnOf(d) { return d.sure - Math.floor((Date.now() - d.bas) / 1000); }
 
-  $('basla').onclick = function () { durum = yeniDurum(); yaz(); olay('basladi'); sinavBaslat(); };
+  function basla(mod) { durum = yeniDurum(mod); durum.kayit = oncekiKayit; yaz(); olay('basladi'); sinavBaslat(); }
+  $('basla').onclick = function () { basla('tam'); };
+  $('basla-hizli').onclick = function () { basla('hizli'); };
   $('devam').onclick = function () { durum = eski; sinavBaslat(); };
 
   // ---- Sınav
@@ -391,46 +427,48 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     if (k <= 0) { bitir(true); }
   }
   function soruGoster() {
-    var n = durum.sira, s = SORULAR[n], g = GORUNUM[n], secili = durum.cevap[n];
-    $('sira-yazi').textContent = n + 1;
-    $('cevap-sayisi').textContent = kac(durum.cevap);
-    $('ilerleme').style.width = (kac(durum.cevap) / TOPLAM * 100) + '%';
+    var p = durum.sira, n = no(p), s = SORULAR[n], g = GORUNUM[n], secili = durum.cevap[n];
+    $('sira-yazi').textContent = p + 1;
+    $('toplam-yazi').textContent = L();
+    $('cevap-sayisi').textContent = cevapli();
+    $('ilerleme').style.width = (cevapli() / L() * 100) + '%';
     $('soru-ders').textContent = s.d + ' · ' + DERSLER[s.d].kisa;
     $('soru-metin').textContent = s.q;
     $('siklar').innerHTML = g.siklar.map(function (m, k) {
       return '<button class="sik" data-k="' + k + '" aria-pressed="' + (secili === k) + '"><span class="harf">' + HARFLER[k] + '</span><span>' + esc(m) + '</span></button>';
     }).join('');
-    $('onceki').disabled = n === 0;
-    $('sonraki').textContent = n === TOPLAM - 1 ? 'Bitir' : 'Sonraki →';
+    $('onceki').disabled = p === 0;
+    $('sonraki').textContent = p === L() - 1 ? 'Bitir' : 'Sonraki →';
     $('isaretle').setAttribute('aria-pressed', !!durum.isaret[n]);
     $('isaretle').textContent = durum.isaret[n] ? 'İşareti kaldır' : 'İşaretle';
     haritaYenile();
   }
   $('siklar').onclick = function (e) {
     var b = e.target.closest('.sik'); if (!b) return;
-    var k = +b.dataset.k, n = durum.sira;
+    var k = +b.dataset.k, n = no(durum.sira);
     if (durum.cevap[n] === k) delete durum.cevap[n]; else durum.cevap[n] = k;   // aynı şıkka tekrar dokunmak cevabı siler
     yaz(); soruGoster();
   };
-  function git(n) { durum.sira = Math.max(0, Math.min(TOPLAM - 1, n)); yaz(); soruGoster(); window.scrollTo(0, 0); }
+  function git(p) { durum.sira = Math.max(0, Math.min(L() - 1, p)); yaz(); soruGoster(); window.scrollTo(0, 0); }
   $('onceki').onclick = function () { git(durum.sira - 1); };
-  $('sonraki').onclick = function () { if (durum.sira === TOPLAM - 1) bitirSor(); else git(durum.sira + 1); };
-  $('isaretle').onclick = function () { var n = durum.sira; if (durum.isaret[n]) delete durum.isaret[n]; else durum.isaret[n] = 1; yaz(); soruGoster(); };
+  $('sonraki').onclick = function () { if (durum.sira === L() - 1) bitirSor(); else git(durum.sira + 1); };
+  $('isaretle').onclick = function () { var n = no(durum.sira); if (durum.isaret[n]) delete durum.isaret[n]; else durum.isaret[n] = 1; yaz(); soruGoster(); };
   $('harita-ac').onclick = function () { $('harita-kutu').classList.toggle('gizli'); };
   function haritaKur() {
     var html = '', onceki = '';
-    SORULAR.forEach(function (s, n) {
+    durum.liste.forEach(function (n, p) {
+      var s = SORULAR[n];
       if (s.d !== onceki) { html += '<div class="harita-ders">' + s.d + ' · ' + esc(DERSLER[s.d].kisa) + '</div>'; onceki = s.d; }
-      html += '<button data-n="' + n + '" aria-label="Soru ' + (n + 1) + '">' + (n + 1) + '</button>';
+      html += '<button data-n="' + p + '" aria-label="Soru ' + (p + 1) + '">' + (p + 1) + '</button>';
     });
     $('harita').innerHTML = html;
   }
   function haritaYenile() {
     Array.prototype.forEach.call($('harita').querySelectorAll('button'), function (b) {
-      var n = +b.dataset.n;
+      var p = +b.dataset.n, n = no(p);
       b.classList.toggle('cevapli', durum.cevap[n] !== undefined);
       b.classList.toggle('isaretli', !!durum.isaret[n]);
-      b.classList.toggle('simdiki', n === durum.sira);
+      b.classList.toggle('simdiki', p === durum.sira);
     });
   }
   $('harita').onclick = function (e) { var b = e.target.closest('button'); if (b) git(+b.dataset.n); };
@@ -439,29 +477,39 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
     var h = e.key.toUpperCase(), k = HARFLER.indexOf(h);
     if (k < 0 && /^[1-5]$/.test(e.key)) k = +e.key - 1;
-    if (k >= 0) { durum.cevap[durum.sira] = k; yaz(); soruGoster(); e.preventDefault(); }
+    if (k >= 0) { durum.cevap[no(durum.sira)] = k; yaz(); soruGoster(); e.preventDefault(); }
     else if (e.key === 'ArrowRight') { git(durum.sira + 1); }
     else if (e.key === 'ArrowLeft') { git(durum.sira - 1); }
   });
   $('bitir').onclick = bitirSor;
   function bitirSor() {
-    var bos = TOPLAM - kac(durum.cevap);
+    var bos = L() - cevapli();
     var m = bos ? bos + ' soru boş. Gerçek sınavda yanlış cezası yok; boş bırakmamak lehine. Yine de bitirmek istiyor musun?' : 'Sınavı bitirmek istiyor musun?';
     if (window.confirm(m)) bitir(false);
   }
   function bitir(sureBitti) {
     clearInterval(sayac);
-    durum.bitti = true; durum.bitis = Math.min(Date.now(), durum.bas + SURE_SN * 1000); durum.sureBitti = !!sureBitti; yaz();
+    durum.bitti = true; durum.bitis = Math.min(Date.now(), durum.bas + durum.sure * 1000); durum.sureBitti = !!sureBitti; yaz();
     sonucGoster();
-    olay('bitirdi', { cevap_sayisi: kac(durum.cevap), puan: SONUC.genel });
+    olay('bitirdi', { cevap_sayisi: cevapli(), puan: SONUC.genel });
   }
+  // Hızlı denemeden 50'ye tamamlama: cevaplar ve geçen süre korunur, liste 50 soruya çıkar, süre 90 dk'ya tamamlanır
+  $('tamamla').onclick = function () {
+    var gecen = Math.round((durum.bitis - durum.bas) / 1000);
+    durum.mod = 'tamamlama'; durum.liste = TUM.slice(); durum.sure = TOPLAM * SORU_SN;
+    durum.bas = Date.now() - gecen * 1000; durum.bitti = false; durum.bitis = null; durum.sureBitti = false;
+    var ilkBos = 0; while (ilkBos < L() - 1 && durum.cevap[no(ilkBos)] !== undefined) ilkBos++;
+    durum.sira = ilkBos; yaz();
+    olay('tamamlamaya_basladi');
+    sinavBaslat();
+  };
 
   // ---- Sonuç
   var SONUC = null;
   function hesapla() {
     var r = { dogru: 0, yanlis: 0, bos: 0, ders: {}, baslik: {} };
-    SORULAR.forEach(function (s, n) {
-      var c = durum.cevap[n], ok = c === GORUNUM[n].dogru;
+    durum.liste.forEach(function (n) {
+      var s = SORULAR[n], c = durum.cevap[n], ok = c === GORUNUM[n].dogru;
       var d = r.ders[s.d] = r.ders[s.d] || { d: 0, t: 0 };
       var b = r.baslik[s.d + '|' + s.b] = r.baslik[s.d + '|' + s.b] || { ders: s.d, ad: s.b, d: 0, t: 0 };
       d.t++; b.t++;
@@ -469,7 +517,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     });
     var puanlar = Object.keys(DERSLER).map(function (k) { var d = r.ders[k]; d.puan = Math.round(d.d / d.t * 100); return d.puan; });
     r.ortalama = Math.round(puanlar.reduce(function (a, b) { return a + b; }, 0) / puanlar.length);
-    r.genel = Math.round(r.dogru / TOPLAM * 100);
+    r.genel = Math.round(r.dogru / L() * 100);
     r.gecti = puanlar.every(function (p) { return p >= 50; }) && r.ortalama >= 60;
     r.zayif = Object.keys(r.baslik).map(function (k) { var b = r.baslik[k]; b.oran = Math.round(b.d / b.t * 100); return b; })
       .sort(function (a, b) { return a.oran - b.oran || b.t - a.t; });
@@ -487,7 +535,8 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     var dusukler = Object.keys(DERSLER).filter(function (k) { return r.ders[k].puan < 50; });
     $('gecme-yazi').innerHTML = (durum.sureBitti ? '<b>Süre doldu.</b> ' : '') + 'Dört dersin ortalaması <b>' + r.ortalama + '</b> (en az 60 gerekir). ' +
       (dusukler.length ? '50\'nin altında kalan ders: <b>' + dusukler.map(function (k) { return esc(DERSLER[k].kisa); }).join(', ') + '</b>.' : 'Her dersten 50 barajını geçtin.') +
-      ' <span class="soluk">Bu deneme ders başına 12–13 sorudur; gerçek sınavda her ders 25 sorudur.</span>';
+      ' <span class="soluk">Bu deneme ders başına ' + (durum.mod === 'hizli' ? '5' : '12–13') + ' sorudur; gerçek sınavda her ders 25 sorudur.</span>';
+    $('tamamla-kutu').classList.toggle('gizli', durum.mod !== 'hizli');
     $('ders-sonuc').innerHTML = Object.keys(DERSLER).map(function (k) {
       var d = r.ders[k];
       return '<div class="ders-satir"><div class="ust-satir"><span><b>' + k + '</b> ' + esc(DERSLER[k].kisa) + '</span><span class="oran' + (d.puan < 50 ? ' dusuk' : '') + '">' + d.puan + ' <span class="soluk" style="font-weight:400">(' + d.d + '/' + d.t + ')</span></span></div>' +
@@ -519,11 +568,11 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   };
   function incelemeCiz(f) {
     var html = '';
-    SORULAR.forEach(function (s, n) {
-      var g = GORUNUM[n], c = durum.cevap[n], tur = c === undefined ? 'bos' : c === g.dogru ? 'dogru' : 'yanlis';
+    durum.liste.forEach(function (n, p) {
+      var s = SORULAR[n], g = GORUNUM[n], c = durum.cevap[n], tur = c === undefined ? 'bos' : c === g.dogru ? 'dogru' : 'yanlis';
       if (f !== 'hepsi' && f !== tur) return;
       var etiket = tur === 'dogru' ? '<span class="rozet gecti">Doğru</span>' : tur === 'yanlis' ? '<span class="rozet kaldi">Yanlış</span>' : '<span class="rozet" style="background:var(--yuzey2)">Boş</span>';
-      html += '<div class="inceleme"><div class="ders-ad">' + (n + 1) + '. soru · ' + s.d + ' · ' + esc(s.b) + ' ' + etiket + '</div>' +
+      html += '<div class="inceleme"><div class="ders-ad">' + (p + 1) + '. soru · ' + s.d + ' · ' + esc(s.b) + ' ' + etiket + '</div>' +
         '<div class="soru-metin" style="font-size:16px">' + esc(s.q) + '</div><div class="siklar">' +
         g.siklar.map(function (m, k) {
           var cls = k === g.dogru ? ' dogru-sik' : k === c ? ' yanlis-sik' : '';
@@ -553,7 +602,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
       eposta: ep, sinav_zamani: $('ne-zaman').value || null, puan_genel: r.genel, ortalama: r.ortalama, gecti: r.gecti,
       ders_puan: Object.keys(DERSLER).reduce(function (o, k) { o[k] = r.ders[k].puan; return o; }, {}),
       zayif: r.zayif.filter(function (b) { return b.oran < 50; }).map(function (b) { return b.ders + ' ' + b.ad; }).slice(0, 8),
-      sure_sn: r.sureSn, kanal: kanal(), surum: SURUM, oturum: OTURUM,
+      sure_sn: r.sureSn, kanal: kanal(), surum: SURUM, oturum: OTURUM, mod: durum.mod,
       fiyat: durum.fiyat === undefined ? '' : durum.fiyat, erken_erisim: $('erken').checked ? 'evet' : 'hayir',
       ileti_onayi: 'evet', yurtdisi_rizasi: 'evet'
     };
@@ -592,7 +641,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- Paylaş / baştan
   $('paylas').onclick = function () {
-    var url = location.origin + location.pathname, metin = 'SPL Düzey 1 için 50 soruluk ücretsiz deneme sınavı, zayıf konularını gösteriyor:';
+    var url = location.origin + location.pathname, metin = 'SPL Düzey 1 için ücretsiz deneme sınavı (20 soruluk hızlı ya da 50 soruluk tam), zayıf konularını gösteriyor:';
     if (navigator.share) { navigator.share({ title: 'SPL Düzey 1 deneme sınavı', text: metin, url: url }).catch(function () { }); return; }
     var p = $('paylas-bildirim');
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
@@ -602,14 +651,15 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   };
   $('yeniden').onclick = function () {
     if (!window.confirm('Cevapların silinip sınav baştan başlasın mı?')) return;
-    var kayitli = durum && durum.kayit;
-    durum = yeniDurum(); durum.kayit = kayitli; yaz(); sinavBaslat();
+    oncekiKayit = !!(durum && durum.kayit);
+    try { localStorage.removeItem(ANAHTAR); } catch (e) { }
+    durum = null; $('devam').classList.add('gizli'); goster('giris');   // hızlı mı tam mı, yeniden seçsin
   };
 
   // ---- Açılış: bitmiş deneme varsa sonucu, yarım kalan varsa "devam" düğmesini göster
   olay('acildi');
   if (eski && eski.bitti) { durum = eski; sonucGoster(); }
-  else if (eski && !eski.bitti && eski.bas && kalanSnOf(eski) > 0) { $('devam').classList.remove('gizli'); $('basla').textContent = 'Baştan başla'; }
+  else if (eski && !eski.bitti && eski.bas && kalanSnOf(eski) > 0) { $('devam').classList.remove('gizli'); $('devam').classList.add('ana'); $('basla-hizli').classList.remove('ana'); }
   else if (eski && !eski.bitti && eski.bas) { durum = eski; bitir(true); }   // süre kapalıyken dolmuşsa
 })();
 </script>
