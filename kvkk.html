@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVKK Aydınlatma Metni</title>
+<meta name="robots" content="noindex">
+<style>
+:root { --bg: #f5f7f8; --yuzey: #ffffff; --cizgi: #dbe2e5; --metin: #14212b; --soluk: #5b6b76; --vurgu: #0b6e69; --uyari: #b3261e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1619; --yuzey: #172126; --cizgi: #2b3a41; --metin: #e7eef1; --soluk: #9aabb4; --vurgu: #3fb8ae; --uyari: #f08a80; }
+}
+:root[data-theme="dark"] { --bg: #0f1619; --yuzey: #172126; --cizgi: #2b3a41; --metin: #e7eef1; --soluk: #9aabb4; --vurgu: #3fb8ae; --uyari: #f08a80; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--metin); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 17px; margin: 24px 0 8px; }
+p, li { margin: 0 0 10px; }
+ul { padding-left: 20px; }
+a { color: var(--vurgu); }
+.kart { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 14px; padding: 20px; }
+.soluk { color: var(--soluk); font-size: 14px; }
+.eksik { color: var(--uyari); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Deneme sınavına dön</a></p>
+  <div class="kart">
+    <h1>Kişisel Verilerin Korunması Aydınlatma Metni</h1>
+    <p class="soluk">SPL Düzey 1 ücretsiz deneme sınavı · 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 kapsamında</p>
+
+    <h2>1. Veri sorumlusu</h2>
+    <p><span id="vs"></span> · İletişim: <span id="ilt"></span></p>
+
+    <h2>2. Hangi verileri işliyoruz?</h2>
+    <ul>
+      <li><b>E-posta ile kaydolursan:</b> e-posta adresin, sınava ne zaman gireceğin (isteğe bağlı), deneme sonucun (genel ve ders puanları, zayıf konular, süre), fiyat sorusuna verdiğin cevap, erken erişim tercihin ve siteye hangi bağlantıdan geldiğin (ör. "linkedin").</li>
+      <li><b>Kaydolmasan da:</b> kimliğini belirlemeyen kullanım olayları (sayfa açıldı, sınav başladı, sınav bitti, fiyat cevabı), rastgele üretilmiş bir oturum kodu ve geldiğin bağlantı etiketi. Bunlar yalnızca toplu istatistik içindir.</li>
+      <li><b>Teknik kayıtlar:</b> siteyi barındıran ve kayıtları alan hizmet sağlayıcıları, her web sitesinde olduğu gibi IP adresi ve tarayıcı bilgisi gibi teknik kayıtları tutabilir. Bu bilgiler bize iletilmez.</li>
+      <li><b>Yalnızca senin tarayıcında kalanlar:</b> cevapların, sınav durumun ve oturum kodu tarayıcının yerel hafızasında tutulur; bize gönderilmez (yukarıda sayılanlar hariç). Çerez kullanılmaz.</li>
+    </ul>
+
+    <h2>3. Hangi amaçla ve hangi hukuki sebeple?</h2>
+    <ul>
+      <li>Uygulama yayına girdiğinde seni bilgilendirmek ve deneme sonucuna göre çalışma önerisi göndermek: <b>açık rızan</b> (KVKK m. 5/1) ve ticari elektronik ileti onayın.</li>
+      <li>Ürünü ve fiyatını geliştirmek için toplu, anonim istatistik çıkarmak: <b>meşru menfaat</b> (KVKK m. 5/2-f).</li>
+    </ul>
+
+    <h2>4. Verileri kime aktarıyoruz?</h2>
+    <p>Site, barındırma hizmeti sağlayıcısı <b>Cloudflare, Inc.</b> (ABD) üzerinden yayınlanır. Kayıtlar ve anonim kullanım olayları, veri sorumlusunun <b>Google</b> hesabındaki bir Google E-Tablolar dosyasında (Google LLC, ABD) tutulur. Bu, verinin yurt dışına aktarılması anlamına gelir; kayıt sırasında bunun için <b>açık rızan</b> alınır (KVKK m. 9). Verilerin başka hiçbir kişi ya da kurumla paylaşılmaz, satılmaz.</p>
+
+    <h2>5. Ne kadar süre saklıyoruz?</h2>
+    <p>E-posta kaydın, uygulamanın yayına girmesinden sonra en fazla 12 ay ya da onayını geri alana kadar saklanır; sonra silinir. Anonim istatistikler süresiz tutulabilir.</p>
+
+    <h2>6. Hakların (KVKK m. 11)</h2>
+    <p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, aktarıldığı yerleri öğrenme, itiraz etme ve zararın giderilmesini isteme haklarına sahipsin. Onayını istediğin zaman geri alabilirsin. Başvurularını <span id="ilt2"></span> adresine e-postayla iletebilirsin; en geç 30 gün içinde cevaplanır.</p>
+
+    <p class="soluk" style="margin-top:24px">Son güncelleme: 26 Kasım 2026</p>
+  </div>
+</main>
+<script src="ayar.js"></script>
+<script>
+(function () {
+  var a = window.KAYIT_AYAR || {};
+  function yaz(id, deger) {
+    var el = document.getElementById(id);
+    if (deger) { el.textContent = deger; } else { el.textContent = '[doldurulacak]'; el.className = 'eksik'; }
+  }
+  yaz('vs', a.veriSorumlusu); yaz('ilt', a.iletisim); yaz('ilt2', a.iletisim);
+  if (a.iletisim) { ['ilt', 'ilt2'].forEach(function (id) { var el = document.getElementById(id), l = document.createElement('a'); l.href = 'mailto:' + a.iletisim; l.textContent = a.iletisim; el.textContent = ''; el.appendChild(l); }); }
+})();
+</script>
+</body>
+</html>
