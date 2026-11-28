@@ -74,7 +74,7 @@ ul.madde li { margin-bottom: 6px; }
 .ilerleme { height: 6px; background: var(--yuzey2); border-radius: 99px; margin-top: 10px; overflow: hidden; }
 .ilerleme div { height: 100%; background: var(--vurgu); width: 0; transition: width .2s; }
 .ders-ad { font-size: 13px; color: var(--vurgu); font-weight: 600; margin-bottom: 6px; }
-.soru-metin { font-size: 17px; font-weight: 500; margin-bottom: 16px; }
+.soru-metin { font-size: 17px; font-weight: 500; margin-bottom: 16px; white-space: pre-line; line-height: 1.55; }
 .siklar { display: grid; gap: 10px; }
 .sik { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; border: 1px solid var(--cizgi); background: var(--yuzey); border-radius: 10px; padding: 12px 14px; cursor: pointer; min-height: 48px; }
 .sik:hover { border-color: var(--vurgu); }
@@ -321,7 +321,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   <input name="olay"><input name="oturum"><input name="kanal"><input name="cevap_sayisi"><input name="puan"><input name="fiyat"><input name="surum"><input name="mod"><input name="bot-field">
 </form>
 
-<script src="sorular.js"></script>
+<script src="sorular.js?v=4"></script>
 <script src="ayar.js"></script>
 <script>
 (function () {
@@ -374,7 +374,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- Anonim ölçüm: açıldı → başladı → bitirdi → fiyat → e-posta (huni). Kişisel veri gönderilmez.
   // Rastgele oturum kimliği yalnızca aynı tarayıcıdan gelen olayları birleştirmek içindir.
-  var SURUM = 'd1-v3';
+  var SURUM = 'd1-v4';
   var YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var OTURUM = (function () {
     try { var o = localStorage.getItem('spl-oturum'); if (!o) { o = Math.random().toString(36).slice(2, 10); localStorage.setItem('spl-oturum', o); } return o; }
