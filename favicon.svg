@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- SPL Hazırlık logosu (asıl dosya) — yükselen sütunlar + tik. Renkler sitenin vurgu rengi #0b6e69 ve koyu tema vurgusu #3fb8ae. -->
+  <rect width="512" height="512" rx="116" fill="#0b6e69"/>
+  <rect x="112" y="300" width="80" height="100" rx="18" fill="#ffffff"/>
+  <rect x="216" y="226" width="80" height="174" rx="18" fill="#ffffff"/>
+  <rect x="320" y="132" width="80" height="268" rx="18" fill="#ffffff"/>
+  <path d="M112 196 L152 236 L236 146" fill="none" stroke="#3fb8ae" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
