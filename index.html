@@ -240,16 +240,37 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
       </div>
     </div>
 
-    <div class="kart">
-      <h2>Derslere göre puan</h2>
-      <p class="soluk" style="font-size:14px">Çizgi: dersten geçmek için gereken 50 puan.</p>
-      <div id="ders-sonuc"></div>
-    </div>
-
-    <div class="kart">
-      <h2>Zayıf konuların</h2>
-      <p class="soluk" style="font-size:14px">Başarın en düşük olan alt konular, önce bunlara çalış.</p>
-      <ul class="zayif-liste" id="zayif"></ul>
+    <div class="kart kayit" id="kayit-kart">
+      <h2>SPL uygulaması çıkınca ilk sen dene</h2>
+      <p class="soluk">Yüzlerce açıklamalı soru ve zayıf konularına göre çalışma planı içeren bir uygulama hazırlıyoruz. E-postanı bırak, çıkınca haber verelim.</p>
+      <form id="kayit-form" name="spl-kayit" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="spl-kayit">
+        <p class="gizli"><label>Bu alanı boş bırak <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <!-- Sonuç bilgileri (sayfa doldurur) -->
+        <input type="hidden" name="puan_genel"><input type="hidden" name="ortalama"><input type="hidden" name="gecti">
+        <input type="hidden" name="ders_puan"><input type="hidden" name="zayif"><input type="hidden" name="sure_sn">
+        <input type="hidden" name="kanal"><input type="hidden" name="surum"><input type="hidden" name="fiyat"><input type="hidden" name="oturum">
+        <div class="form-satir">
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@eposta.com" required maxlength="200">
+        </div>
+        <div class="form-satir">
+          <label for="ne-zaman">Sınava ne zaman gireceksin? <span class="soluk" style="font-weight:400">(isteğe bağlı)</span></label>
+          <select id="ne-zaman" name="sinav_zamani">
+            <option value="">Seç</option>
+            <option value="1ay">1 ay içinde</option>
+            <option value="1-3ay">1–3 ay içinde</option>
+            <option value="3ay+">3 aydan sonra</option>
+            <option value="belirsiz">Henüz belli değil</option>
+            <option value="girdim">Girdim, tekrar gireceğim</option>
+          </select>
+        </div>
+        <label class="onay"><input type="checkbox" id="erken" name="erken_erisim" value="evet"> <span><b>Erken erişim listesine de ekle</b> (ödeme alınmaz, yalnızca haber verilir).</span></label>
+        <label class="onay"><input type="checkbox" id="onay" name="ileti_onayi" value="evet"> <span>Uygulama çıkınca ve sonucuma göre çalışma önerisi için bana e-posta gönderilmesine onay veriyorum (istediğim zaman geri alabilirim).</span></label>
+        <label class="onay"><input type="checkbox" id="riza" name="yurtdisi_rizasi" value="evet"> <span>E-postamın ve sonucumun yurt dışındaki sunucularda (Google ve GitHub, ABD) saklanmasına açık rıza veriyorum. <a href="kvkk.html" target="_blank" rel="noopener">Aydınlatma Metni</a></span></label>
+        <button class="dugme ana" type="submit" id="kayit-gonder">Beni listeye ekle</button>
+        <div id="kayit-bildirim" class="bildirim gizli" role="status"></div>
+      </form>
     </div>
 
     <div class="kart" id="fiyat-kart">
@@ -264,37 +285,16 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
       <p id="fiyat-tesekkur" class="soluk gizli" style="margin:10px 0 0;font-size:14px">Teşekkürler, cevabın kaydedildi. Bu bir satış değil; yalnızca fiyatı doğru belirlemek için soruyoruz.</p>
     </div>
 
-    <div class="kart kayit" id="kayit-kart">
-      <h2>Uygulama çıkınca ilk sen haberdar ol</h2>
-      <p class="soluk">Bu sonuca göre sana özel çalışma planı ve yapay zekâyla açıklanan yüzlerce soru içeren SPL uygulamasını hazırlıyoruz. E-postanı bırak, çıktığında ilk sen dene.</p>
-      <form id="kayit-form" name="spl-kayit" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="spl-kayit">
-        <p class="gizli"><label>Bu alanı boş bırak <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <!-- Sonuç bilgileri (sayfa doldurur) -->
-        <input type="hidden" name="puan_genel"><input type="hidden" name="ortalama"><input type="hidden" name="gecti">
-        <input type="hidden" name="ders_puan"><input type="hidden" name="zayif"><input type="hidden" name="sure_sn">
-        <input type="hidden" name="kanal"><input type="hidden" name="surum"><input type="hidden" name="fiyat"><input type="hidden" name="oturum">
-        <div class="form-satir">
-          <label for="eposta">E-posta</label>
-          <input type="email" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@eposta.com" required maxlength="200">
-        </div>
-        <div class="form-satir">
-          <label for="ne-zaman">Sınava ne zaman gireceksin?</label>
-          <select id="ne-zaman" name="sinav_zamani">
-            <option value="">Seç (isteğe bağlı)</option>
-            <option value="1ay">1 ay içinde</option>
-            <option value="1-3ay">1–3 ay içinde</option>
-            <option value="3ay+">3 aydan sonra</option>
-            <option value="belirsiz">Henüz belli değil</option>
-            <option value="girdim">Girdim, tekrar gireceğim</option>
-          </select>
-        </div>
-        <label class="onay"><input type="checkbox" id="erken" name="erken_erisim" value="evet"> <span><b>Erken erişim listesine ekle.</b> Uygulama çıkınca ilk ben denemek ve erken erişim fiyatından haberdar olmak istiyorum. (Ödeme alınmaz, yalnızca haber verilir.)</span></label>
-        <label class="onay"><input type="checkbox" id="onay" name="ileti_onayi" value="evet"> <span>Uygulama yayına girdiğinde bana e-postayla bilgi verilmesine ve deneme sonucuma göre çalışma önerisi gönderilmesine onay veriyorum. İstediğim zaman bu onayı geri alabilirim.</span></label>
-        <label class="onay"><input type="checkbox" id="riza" name="yurtdisi_rizasi" value="evet"> <span>E-posta adresimin ve deneme sonucumun, yurt dışındaki hizmet sağlayıcıların sunucularında (Google ve GitHub, ABD) saklanmasına açık rıza veriyorum. <a href="kvkk.html" target="_blank" rel="noopener">Aydınlatma Metni</a>'ni okudum.</span></label>
-        <button class="dugme ana" type="submit" id="kayit-gonder">Haber ver</button>
-        <div id="kayit-bildirim" class="bildirim gizli" role="status"></div>
-      </form>
+    <div class="kart">
+      <h2>Derslere göre puan</h2>
+      <p class="soluk" style="font-size:14px">Çizgi: dersten geçmek için gereken 50 puan.</p>
+      <div id="ders-sonuc"></div>
+    </div>
+
+    <div class="kart">
+      <h2>Zayıf konuların</h2>
+      <p class="soluk" style="font-size:14px">Başarın en düşük olan alt konular, önce bunlara çalış.</p>
+      <ul class="zayif-liste" id="zayif"></ul>
     </div>
 
     <div class="kart">
@@ -378,7 +378,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- Anonim ölçüm: açıldı → başladı → bitirdi → fiyat → e-posta (huni). Kişisel veri gönderilmez.
   // Rastgele oturum kimliği yalnızca aynı tarayıcıdan gelen olayları birleştirmek içindir.
-  var SURUM = 'd1-v4';
+  var SURUM = 'd1-v5';
   var YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var OTURUM = (function () {
     try { var o = localStorage.getItem('spl-oturum'); if (!o) { o = Math.random().toString(36).slice(2, 10); localStorage.setItem('spl-oturum', o); } return o; }
@@ -553,6 +553,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     }).join('') : '<li><span>Belirgin bir zayıf konun yok. Tebrikler!</span></li>';
     fiyatGoster();
     if (durum.kayit) kayitTamam();
+    formOlcumu();
     incelemeCiz('hepsi');
   }
   // ---- Ödeme isteği sorusu (satış değildir; yalnızca fiyat ölçümü)
@@ -590,7 +591,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- E-posta kaydı (Supabase; ayar.js boşsa deneme modu)
   function kanal() {
-    try { var k = new URLSearchParams(location.search).get('k'); if (k) return k.slice(0, 40); } catch (e) { }
+    try { var k = new URLSearchParams(location.search).get('k'); if (k) return k.replace(/Sorular.*$/, '').slice(0, 40); } catch (e) { }   // Facebook bağlantıya sonraki kelimeyi yapıştırabiliyor
     try { return document.referrer ? new URL(document.referrer).hostname.slice(0, 60) : 'dogrudan'; } catch (e) { return 'bilinmiyor'; }
   }
   function bildir(tur, metin) { var b = $('kayit-bildirim'); b.className = 'bildirim ' + tur; b.textContent = metin; }
@@ -598,6 +599,19 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     $('kayit-form').querySelectorAll('input,select,button').forEach(function (x) { x.disabled = true; });
     bildir('iyi', 'Kaydın alındı, teşekkürler! Uygulama çıktığında ilk sen haberdar olacaksın.');
   }
+  // Ölçüm: e-posta kutusu ekranda göründü mü, yazmaya başlandı mı (her sınav için bir kez; kişisel veri yok)
+  function formOlcumu() {
+    var kutu = $('kayit-kart');
+    if (!durum.formGordu && 'IntersectionObserver' in window) {
+      var g = new IntersectionObserver(function (x) {
+        if (x[0].isIntersecting && durum && !durum.formGordu) { durum.formGordu = true; yaz(); olay('form_gordu'); g.disconnect(); }
+      }, { threshold: 0.5 });
+      g.observe(kutu);
+    }
+  }
+  $('eposta').addEventListener('input', function () {
+    if (durum && !durum.formYazdi) { durum.formYazdi = true; yaz(); olay('form_basladi'); }
+  });
   $('kayit-form').onsubmit = function (e) {
     e.preventDefault();
     var ep = $('eposta').value.trim().toLowerCase();
@@ -639,7 +653,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
       if (!y.ok) throw new Error('HTTP ' + y.status);
       durum.kayit = true; yaz(); kayitTamam();
     }).catch(function () {
-      $('kayit-gonder').disabled = false; $('kayit-gonder').textContent = 'Haber ver';
+      $('kayit-gonder').disabled = false; $('kayit-gonder').textContent = 'Beni listeye ekle';
       bildir('kotu', 'Kayıt gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.');
     });
   };
