@@ -378,7 +378,7 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- Anonim ölçüm: açıldı → başladı → bitirdi → fiyat → e-posta (huni). Kişisel veri gönderilmez.
   // Rastgele oturum kimliği yalnızca aynı tarayıcıdan gelen olayları birleştirmek içindir.
-  var SURUM = 'd1-v5';
+  var SURUM = 'd1-v6';
   var YEREL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var OTURUM = (function () {
     try { var o = localStorage.getItem('spl-oturum'); if (!o) { o = Math.random().toString(36).slice(2, 10); localStorage.setItem('spl-oturum', o); } return o; }
@@ -426,7 +426,20 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
 
   // ---- Sınav
   var sayac = null;
-  function sinavBaslat() { goster('sinav'); haritaKur(); soruGoster(); sureYenile(); clearInterval(sayac); sayac = setInterval(sureYenile, 1000); }
+  function sinavBaslat() { goster('sinav'); geriKur(); haritaKur(); soruGoster(); sureYenile(); clearInterval(sayac); sayac = setInterval(sureYenile, 1000); }
+  // Telefonun geri tuşu: sınavdayken siteden çıkmasın, bir önceki soruya gitsin.
+  // Sınava girerken tarayıcı geçmişine bir adım eklenir; geri tuşu o adımı tüketir, biz de yenisini ekleriz.
+  var geriCikis = false;
+  function geriKur() {
+    try { if (!(history.state && history.state.spl)) history.pushState({ spl: 1 }, ''); } catch (e) { }
+  }
+  window.addEventListener('popstate', function () {
+    if (geriCikis || !durum || durum.bitti || $('sinav').classList.contains('gizli')) return;
+    if (durum.sira > 0) { geriKur(); git(durum.sira - 1); return; }
+    if (window.confirm('Sınavdan çıkmak istiyor musun? Cevapların bu cihazda kayıtlı kalır; siteyi yeniden açınca kaldığın yerden devam edersin.')) {
+      geriCikis = true; history.back();
+    } else geriKur();
+  });
   function sureYenile() {
     var k = kalanSn(); $('sure').textContent = dkSn(k); $('sure').classList.toggle('az', k <= 300);
     if (k <= 0) { bitir(true); }
@@ -488,15 +501,17 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
   });
   $('bitir').onclick = bitirSor;
   function bitirSor() {
-    var bos = L() - cevapli();
-    var m = bos ? bos + ' soru boş. Gerçek sınavda yanlış cezası yok; boş bırakmamak lehine. Yine de bitirmek istiyor musun?' : 'Sınavı bitirmek istiyor musun?';
+    var bos = L() - cevapli(), c = cevapli();
+    var m = c < 10 ? 'Şimdiye kadar ' + c + ' soru cevapladın. Sonuçta ders ders puanın ve zayıf konuların çıkacak; anlamlı olması için en az 10 soru çözmeni öneririz. Yine de bitirmek istiyor musun?'
+      : bos ?bos + ' soru boş. Gerçek sınavda yanlış cezası yok; boş bırakmamak lehine. Yine de bitirmek istiyor musun?' : 'Sınavı bitirmek istiyor musun?';
     if (window.confirm(m)) bitir(false);
   }
   function bitir(sureBitti) {
     clearInterval(sayac);
     durum.bitti = true; durum.bitis = Math.min(Date.now(), durum.bas + durum.sure * 1000); durum.sureBitti = !!sureBitti; yaz();
     sonucGoster();
-    olay('bitirdi', { cevap_sayisi: cevapli(), puan: SONUC.genel });
+    // Süre dolunca kendiliğinden kapananlar ayrı sayılır (çoğu sekmeyi açık bırakıp gidenler)
+    olay(sureBitti ? 'sure_bitti' : 'bitirdi', { cevap_sayisi: cevapli(), puan: SONUC.genel });
   }
   // Hızlı denemeden 50'ye tamamlama: cevaplar ve geçen süre korunur, liste 50 soruya çıkar, süre 90 dk'ya tamamlanır
   $('tamamla').onclick = function () {
@@ -675,10 +690,11 @@ footer { font-size: 13px; color: var(--soluk); padding: 24px 0 40px; border-top:
     durum = null; $('devam').classList.add('gizli'); goster('giris');   // hızlı mı tam mı, yeniden seçsin
   };
 
-  // ---- Açılış: bitmiş deneme varsa sonucu, yarım kalan varsa "devam" düğmesini göster
+  // ---- Açılış: bitmiş deneme varsa sonucu göster, yarım kalan varsa doğrudan sınava dön
+  // (Telegram/Facebook tarayıcısı sayfayı yeniden yükleyince kişi giriş ekranında kalıp kopuyordu.)
   olay('acildi');
   if (eski && eski.bitti) { durum = eski; sonucGoster(); }
-  else if (eski && !eski.bitti && eski.bas && kalanSnOf(eski) > 0) { $('devam').classList.remove('gizli'); $('devam').classList.add('ana'); $('basla-hizli').classList.remove('ana'); }
+  else if (eski && !eski.bitti && eski.bas && kalanSnOf(eski) > 0) { durum = eski; olay('devam_etti', { cevap_sayisi: cevapli() }); sinavBaslat(); }
   else if (eski && !eski.bitti && eski.bas) { durum = eski; bitir(true); }   // süre kapalıyken dolmuşsa
 })();
 </script>
